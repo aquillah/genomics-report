@@ -1,0 +1,32 @@
+# Colorblind-safe Okabe-Ito palette (8 base colors — assigned in order to
+# lineages not explicitly listed below)
+okabe_ito:
+  - "#E69F00"
+  - "#56B4E9"
+  - "#009E73"
+  - "#F0E442"
+  - "#0072B2"
+  - "#D55E00"
+  - "#CC79A7"
+  - "#000000"
+
+# Named lineage overrides (extend as new variants emerge)
+lineages:
+  # ── SARS-CoV-2 ──────────────────────────────────────────────────────────────
+  XBB.1.5:  "#E69F00"
+  XBB.1.9:  "#56B4E9"
+  EG.5:     "#009E73"
+  BA.2.86:  "#0072B2"
+  JN.1:     "#D55E00"
+  KP.2:     "#CC79A7"
+  # ── Influenza A ─────────────────────────────────────────────────────────────
+  H1N1:     "#56B4E9"
+  H3N2:     "#E69F00"
+  # ── Influenza B ─────────────────────────────────────────────────────────────
+  Victoria: "#009E73"
+  Yamagata: "#F0E442"
+  # ── RSV ─────────────────────────────────────────────────────────────────────
+  RSV-A:    "#0072B2"
+  RSV-B:    "#D55E00"
+  # ── Catch-all ───────────────────────────────────────────────────────────────
+  Other:    "#8892a4"

@@ -1,0 +1,65 @@
+/* ── Dashboard CSS overrides ────────────────────────────────────────────── */
+
+:root {
+  --color-bg:         #0f1923;
+  --color-surface:    #162030;
+  --color-accent:     #00c9b1;
+  --color-highlight:  #ff6b6b;
+  --color-text:       #e8eaf0;
+  --color-muted:      #8892a4;
+  --font:             "IBM Plex Sans", sans-serif;
+}
+
+body, .shiny-app {
+  background-color: var(--color-bg) !important;
+  color: var(--color-text);
+  font-family: var(--font);
+}
+
+.sidebar {
+  background-color: var(--color-surface) !important;
+  border-right: 1px solid #1e2d3d;
+}
+
+.nav-tabs .nav-link.active {
+  background-color: var(--color-accent) !important;
+  color: var(--color-bg) !important;
+  font-weight: 600;
+}
+
+.value-box {
+  background: var(--color-surface) !important;
+  border-left: 4px solid var(--color-accent);
+  color: var(--color-text) !important;
+}
+
+.summary-panel table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.summary-panel th {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  padding: 0.5rem 1rem;
+  text-align: left;
+}
+
+.summary-panel td {
+  padding: 0.4rem 1rem;
+  border-bottom: 1px solid #1e2d3d;
+}
+
+.btn-sm {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  border: none;
+  border-radius: 4px;
+  padding: 0.35rem 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-sm:hover {
+  background: #00b09d;
+}

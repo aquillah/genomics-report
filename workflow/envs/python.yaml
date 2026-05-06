@@ -1,0 +1,16 @@
+name: resp-genomic-epi-python
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - pandas=2.2
+  - plotly=5.20
+  - pyyaml=6.0
+  - biopython=1.83
+  - quarto=1.4
+  - pip
+  - pip:
+    - great-tables==0.5
+    - itables==1.7
+    - weasyprint==62.0

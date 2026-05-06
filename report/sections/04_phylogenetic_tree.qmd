@@ -1,0 +1,55 @@
+## Phylogenetic Tree
+
+```{python}
+#| label: tree-setup
+
+import json
+from pathlib import Path
+
+year  = params["default_year"]
+month = params["default_month"]
+filtered_tree_path = (
+    Path("data/processed/auspice")
+    / f"tree_filtered_{year}_{month:02d}.json"
+)
+tree_available = filtered_tree_path.exists()
+```
+
+<!--
+TODO: UCSC USHER tree integration pending.
+      Once USHER generates an Auspice v2 JSON, filter_auspice.py will
+      produce the filtered file consumed by this section.
+
+      Preferred embed strategy: auspice.us/?d=<hosted-url>
+      See: https://docs.nextstrain.org/projects/auspice/en/stable/
+
+      For the static HTML report, the iframe below requires the filtered
+      JSON to be publicly accessible (GitHub Pages, S3, etc.).
+      For the dashboard, Option B (local Auspice server) is used instead.
+-->
+
+```{python}
+#| label: tree-embed
+#| output: asis
+
+if tree_available:
+    # TODO: Replace placeholder iframe with real hosted Auspice URL
+    # auspice_url = f"https://auspice.us/fetch?url=<your-hosted-url>"
+    print(f"""
+<div class="tree-placeholder">
+  <p><strong>Phylogenetic tree (Auspice embed)</strong></p>
+  <p>Filtered tree file: <code>{filtered_tree_path}</code></p>
+  <p>TODO: Host the JSON and embed via <code>auspice.us/?d=&lt;url&gt;</code></p>
+  <!-- <iframe src="{auspice_url}" width="100%" height="700px"
+            style="border:none; border-radius:8px;"></iframe> -->
+</div>
+""")
+else:
+    print(f"""
+<div class="tree-placeholder tree-missing">
+  <p><strong>Tree not yet available</strong></p>
+  <p>Expected: <code>{filtered_tree_path}</code></p>
+  <p>Run the pipeline: <code>snakemake --cores 4 --use-conda</code></p>
+</div>
+""")
+```

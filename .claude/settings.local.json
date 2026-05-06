@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(touch /Users/aquillah/Documents/Workflows/Pathogen_Genomics_Report/data/raw/.gitkeep \\\\ *)"
+    ],
+    "additionalDirectories": [
+      "/Users/aquillah/Documents/Workflows/Pathogen_Genomics_Report/data/raw"
+    ]
+  }
+}

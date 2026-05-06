@@ -1,0 +1,40 @@
+report_title: "Respiratory Virus Genomic Epidemiology Report"
+institution: ""          # TODO: fill in your institution name
+report_date: null        # null = auto-detect from system date at render time
+
+virus_types:
+  - SARS-CoV-2
+  - Influenza-A
+  - Influenza-B
+  - RSV
+
+default_year: 2024
+default_month_range: [1, 12]
+min_lineage_frequency: 0.01    # hide lineages below 1% in all visualizations
+
+# Key variant emergence annotations (shown as vertical lines in lineage plots)
+key_variants:
+  - name: "XBB.1.5"
+    annotation_date: "2023-01"
+  - name: "JN.1"
+    annotation_date: "2023-12"
+
+# ── Color palette ─────────────────────────────────────────────────────────────
+colors:
+  highlight: "#ff6b6b"         # emerging / alert lineages, negative delta
+  new_sequence: "#00c9b1"      # current-month sequences highlighted in tree
+  background: "#0f1923"        # dark navy — used in dashboard + Quarto dark theme
+  accent: "#00c9b1"            # primary teal — bars, lines, active UI elements
+  text_primary: "#e8eaf0"
+  text_secondary: "#8892a4"
+
+# ── File paths (all relative to project root) ─────────────────────────────────
+paths:
+  raw_metadata: "data/raw/sequences_metadata.tsv"
+  clean_metadata: "data/processed/metadata_clean.tsv"
+  auspice_tree: "data/processed/auspice/tree_latest.json"     # TODO: USHER output
+  lineage_colors: "config/lineage_colors.yaml"
+  report_output: "results/reports/report_{year}_{month:02d}.html"
+  figures_output: "results/figures/"
+
+random_seed: 42

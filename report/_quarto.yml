@@ -1,0 +1,29 @@
+project:
+  type: default
+
+format:
+  html:
+    self-contained: true
+    toc: true
+    toc-depth: 3
+    toc-title: "Contents"
+    theme:
+      - default
+      - assets/styles.css
+    smooth-scroll: true
+    code-fold: true
+    # TODO: PDF output via WeasyPrint
+    # pdf:
+    #   documentclass: article
+    #   toc: true
+
+execute:
+  execute-dir: project    # all chunks run from project root, so src/ is on sys.path
+  freeze: auto
+  echo: false
+  warning: false
+  message: false
+
+params:
+  default_year: 2024
+  default_month: 12

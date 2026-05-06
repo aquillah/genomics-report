@@ -1,0 +1,50 @@
+"""Snakemake entry point for the respiratory genomic epi pipeline.
+
+Full DAG:
+    clean_metadata → filter_auspice → render_report
+                         ↑
+              build_tree (TODO: USHER integration)
+
+Run full pipeline:
+    snakemake --cores 8 --use-conda
+
+Run for a specific month:
+    snakemake --cores 4 --use-conda \\
+        --config default_year=2024 default_month_range=[3,3]
+"""
+
+import sys
+from pathlib import Path
+import yaml
+
+# Make src/ importable in scripts executed outside of conda env
+sys.path.insert(0, str(workflow.basedir + "/.."))
+
+# ── Load config ───────────────────────────────────────────────────────────────
+with open(workflow.basedir + "/../config/config.yaml") as _f:
+    _cfg = yaml.safe_load(_f)
+
+YEAR         = config.get("default_year",        _cfg["default_year"])
+MONTH_RANGE  = config.get("default_month_range", _cfg["default_month_range"])
+MONTHS       = list(range(MONTH_RANGE[0], MONTH_RANGE[1] + 1))
+
+RAW_METADATA   = _cfg["paths"]["raw_metadata"]
+CLEAN_METADATA = _cfg["paths"]["clean_metadata"]
+AUSPICE_TREE   = _cfg["paths"]["auspice_tree"]
+REPORT_TMPL    = _cfg["paths"]["report_output"]
+
+REPORT_OUT = REPORT_TMPL.format(year=YEAR, month=MONTHS[-1])
+TREE_OUT   = f"data/processed/auspice/tree_filtered_{YEAR}_{MONTHS[-1]:02d}.json"
+
+
+# ── Rule all ─────────────────────────────────────────────────────────────────
+rule all:
+    input:
+        REPORT_OUT,
+        TREE_OUT,
+
+
+# ── Include modular rule files ────────────────────────────────────────────────
+include: "rules/clean_metadata.smk"
+include: "rules/build_tree.smk"
+include: "rules/render_report.smk"

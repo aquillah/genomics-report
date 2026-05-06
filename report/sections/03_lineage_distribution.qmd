@@ -1,0 +1,50 @@
+## Lineage Distribution Over Time
+
+```{python}
+#| label: lineage-setup
+
+from src.plots import plot_lineage_stacked_area
+
+key_variants_raw = [
+    {"name": kv.name, "annotation_date": kv.annotation_date}
+    for kv in cfg.key_variants
+]
+```
+
+### Proportion mode
+
+```{python}
+#| label: lineage-proportion
+
+fig_prop = plot_lineage_stacked_area(
+    df,
+    mode="proportion",
+    color_map=color_map,
+    bg_color=cfg.colors.background,
+    accent=cfg.colors.accent,
+    min_freq=cfg.min_lineage_frequency,
+    key_variants=key_variants_raw,
+)
+fig_prop.show()
+```
+
+### Absolute counts mode
+
+```{python}
+#| label: lineage-absolute
+
+fig_abs = plot_lineage_stacked_area(
+    df,
+    mode="absolute",
+    color_map=color_map,
+    bg_color=cfg.colors.background,
+    accent=cfg.colors.accent,
+    min_freq=cfg.min_lineage_frequency,
+    key_variants=key_variants_raw,
+)
+fig_abs.show()
+```
+
+> **Note:** Lineages accounting for < `{python} cfg.min_lineage_frequency * 100:.0f`% of sequences
+> in all months are grouped as *Other*.
+> Key variant emergence dates are annotated with dashed lines.

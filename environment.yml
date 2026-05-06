@@ -1,0 +1,44 @@
+name: resp-genomic-epi
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  # ── Core runtime ─────────────────────────────────────────────────────────────
+  - python=3.11
+  - r-base=4.3
+  - quarto=1.4
+  - snakemake=8.4
+
+  # ── Python data / viz ────────────────────────────────────────────────────────
+  - pandas=2.2
+  - plotly=5.20
+  - pyyaml=6.0
+  - biopython=1.83
+
+  # ── Shiny for Python dashboard ───────────────────────────────────────────────
+  - shiny=0.10
+  - htmltools=0.5
+  - shinywidgets=0.3
+
+  # ── Nextstrain / tree building ───────────────────────────────────────────────
+  - augur=24.2        # TODO: used by workflow/rules/build_tree.smk (USHER integration pending)
+
+  # ── R packages ───────────────────────────────────────────────────────────────
+  - r-ggplot2=3.5
+  - r-ggtree=3.10
+  - r-ape=5.7
+  - r-treeio=1.26
+  - r-styler=1.10
+
+  # ── Dev / testing / QA ───────────────────────────────────────────────────────
+  - pytest=8.1
+  - black=24.3
+  - ruff=0.3
+
+  # ── pip-only packages ────────────────────────────────────────────────────────
+  - pip
+  - pip:
+    - great-tables==0.5      # KPI table rendering in Quarto sections
+    - itables==1.7           # interactive HTML tables
+    - weasyprint==62.0       # TODO: PDF export (report/rules/render_report.smk)

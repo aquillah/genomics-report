@@ -1,0 +1,30 @@
+---
+title: "Respiratory Virus Genomic Epidemiology Report"
+date: today
+params:
+  default_year: 2024
+  default_month: 12
+---
+
+```{python}
+#| label: global-setup
+#| include: false
+
+from src.config import load_config, load_lineage_colors
+
+cfg = load_config()
+color_map = load_lineage_colors()
+```
+
+{{< include sections/01_summary.qmd >}}
+
+{{< include sections/02_sequence_trends.qmd >}}
+
+{{< include sections/03_lineage_distribution.qmd >}}
+
+{{< include sections/04_phylogenetic_tree.qmd >}}
+
+---
+
+*Report generated: `{python} cfg.report_date.strftime('%Y-%m-%d')`*
+*Pipeline: respiratory-genomic-epi v0.1.0*

@@ -1,0 +1,91 @@
+{
+  "version": "v2",
+  "meta": {
+    "title": "Synthetic test tree — respiratory viruses",
+    "updated": "2024-01-01",
+    "panels": ["tree"],
+    "colorings": [
+      {
+        "key": "lineage",
+        "title": "Lineage",
+        "type": "categorical"
+      },
+      {
+        "key": "location",
+        "title": "Location",
+        "type": "categorical"
+      }
+    ],
+    "display_defaults": {
+      "color_by": "lineage"
+    }
+  },
+  "tree": {
+    "name": "root",
+    "node_attrs": {
+      "num_date": {"value": 2023.0}
+    },
+    "children": [
+      {
+        "name": "clade_A",
+        "node_attrs": {"num_date": {"value": 2023.08}},
+        "children": [
+          {
+            "name": "SYNTH_001",
+            "node_attrs": {
+              "num_date": {"value": 2023.04, "confidence": [2023.02, 2023.06]},
+              "lineage": {"value": "XBB.1.5"},
+              "location": {"value": "London, UK"}
+            }
+          },
+          {
+            "name": "SYNTH_002",
+            "node_attrs": {
+              "num_date": {"value": 2023.05},
+              "lineage": {"value": "XBB.1.5"},
+              "location": {"value": "Paris, France"}
+            }
+          },
+          {
+            "name": "SYNTH_007",
+            "node_attrs": {
+              "num_date": {"value": 2023.19},
+              "lineage": {"value": "XBB.1.5"},
+              "location": {"value": "Madrid, Spain"}
+            }
+          }
+        ]
+      },
+      {
+        "name": "clade_B",
+        "node_attrs": {"num_date": {"value": 2023.5}},
+        "children": [
+          {
+            "name": "SYNTH_015",
+            "node_attrs": {
+              "num_date": {"value": 2023.51},
+              "lineage": {"value": "JN.1"},
+              "location": {"value": "London, UK"}
+            }
+          },
+          {
+            "name": "SYNTH_018",
+            "node_attrs": {
+              "num_date": {"value": 2023.63},
+              "lineage": {"value": "JN.1"},
+              "location": {"value": "Mumbai, India"}
+            }
+          },
+          {
+            "name": "SYNTH_026",
+            "node_attrs": {
+              "num_date": {"value": 2024.01},
+              "lineage": {"value": "JN.1"},
+              "location": {"value": "London, UK"}
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

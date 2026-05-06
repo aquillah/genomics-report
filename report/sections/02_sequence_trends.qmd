@@ -1,0 +1,38 @@
+## Sequence Submission Trends
+
+```{python}
+#| label: trends-setup
+
+from src.plots import plot_yearly_histogram, plot_monthly_histogram
+
+year = params["default_year"]
+```
+
+### Submissions per Year
+
+```{python}
+#| label: yearly-histogram
+
+fig_yearly = plot_yearly_histogram(
+    df,
+    color_map=color_map,
+    bg_color=cfg.colors.background,
+    accent=cfg.colors.accent,
+)
+fig_yearly.show()
+```
+
+### Submissions per Month — `{python} year`
+
+```{python}
+#| label: monthly-histogram
+
+fig_monthly = plot_monthly_histogram(
+    df,
+    year=year,
+    color_map=color_map,
+    bg_color=cfg.colors.background,
+    accent=cfg.colors.accent,
+)
+fig_monthly.show()
+```

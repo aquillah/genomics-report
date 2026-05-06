@@ -1,0 +1,13 @@
+name: resp-genomic-epi-r
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - r-base=4.3
+  - r-ggplot2=3.5
+  - r-ggtree=3.10
+  - r-ape=5.7
+  - r-treeio=1.26
+  - r-yaml=2.3
+  - r-styler=1.10
+  - r-rlang=1.1

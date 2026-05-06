@@ -1,0 +1,31 @@
+sample_id	collection_date	lineage	location	virus_type	submitter
+SYNTH_001	2023-01-10	XBB.1.5	London, UK, Europe	SARS-CoV-2	Lab_Alpha
+SYNTH_002	2023-01-18	XBB.1.5	Paris, France, Europe	SARS-CoV-2	Lab_Beta
+SYNTH_003	2023-02-05	XBB.1.9	Berlin, Germany, Europe	SARS-CoV-2	Lab_Gamma
+SYNTH_004	2023-02-14	H3N2	New York, USA, Americas	Influenza-A	Lab_Delta
+SYNTH_005	2023-02-20	H1N1	Tokyo, Japan, Asia	Influenza-A	Lab_Epsilon
+SYNTH_006	2023-03-01	Victoria	Sydney, Australia, Oceania	Influenza-B	Lab_Zeta
+SYNTH_007	2023-03-10	XBB.1.5	Madrid, Spain, Europe	SARS-CoV-2	Lab_Alpha
+SYNTH_008	2023-03-22	RSV-A	Toronto, Canada, Americas	RSV	Lab_Eta
+SYNTH_009	2023-04-04	EG.5	Singapore, Singapore, Asia	SARS-CoV-2	Lab_Beta
+SYNTH_010	2023-04-15	H3N2	Chicago, USA, Americas	Influenza-A	Lab_Delta
+SYNTH_011	2023-05-08	JN.1	Cape Town, South Africa, Africa	SARS-CoV-2	Lab_Gamma
+SYNTH_012	2023-05-19	RSV-B	Amsterdam, Netherlands, Europe	RSV	Lab_Theta
+SYNTH_013	2023-06-01	XBB.1.5	Mexico City, Mexico, Americas	SARS-CoV-2	Lab_Alpha
+SYNTH_014	2023-06-12	H1N1	Seoul, South Korea, Asia	Influenza-A	Lab_Epsilon
+SYNTH_015	2023-07-03	JN.1	London, UK, Europe	SARS-CoV-2	Lab_Alpha
+SYNTH_016	2023-07-24	EG.5	Rome, Italy, Europe	SARS-CoV-2	Lab_Beta
+SYNTH_017	2023-08-05	Victoria	Buenos Aires, Argentina, Americas	Influenza-B	Lab_Zeta
+SYNTH_018	2023-08-17	JN.1	Mumbai, India, Asia	SARS-CoV-2	Lab_Iota
+SYNTH_019	2023-09-02	RSV-A	Seattle, USA, Americas	RSV	Lab_Eta
+SYNTH_020	2023-09-14	KP.2	Amsterdam, Netherlands, Europe	SARS-CoV-2	Lab_Theta
+SYNTH_021	2023-10-08	JN.1	Lagos, Nigeria, Africa	SARS-CoV-2	Lab_Kappa
+SYNTH_022	2023-10-19	H3N2	Toronto, Canada, Americas	Influenza-A	Lab_Delta
+SYNTH_023	2023-11-01	KP.2	Berlin, Germany, Europe	SARS-CoV-2	Lab_Gamma
+SYNTH_024	2023-11-15	RSV-B	Nairobi, Kenya, Africa	RSV	Lab_Lambda
+SYNTH_025	2023-12-07	JN.1	Paris, France, Europe	SARS-CoV-2	Lab_Beta
+SYNTH_026	2024-01-05	JN.1	London, UK, Europe	SARS-CoV-2	Lab_Alpha
+SYNTH_027	2024-01-18	KP.2	New York, USA, Americas	SARS-CoV-2	Lab_Delta
+SYNTH_028	2024-02-03	H3N2	Tokyo, Japan, Asia	Influenza-A	Lab_Epsilon
+SYNTH_029	2024-02-14	JN.1	Madrid, Spain, Europe	SARS-CoV-2	Lab_Alpha
+SYNTH_030	2024-03-01	KP.2	Sydney, Australia, Oceania	SARS-CoV-2	Lab_Zeta

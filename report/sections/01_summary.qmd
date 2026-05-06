@@ -1,0 +1,69 @@
+## Summary
+
+```{python}
+#| label: summary-data
+
+from src.metadata import (
+    load_metadata,
+    get_cumulative_count,
+    get_current_month_count,
+    get_delta_vs_previous_month,
+)
+
+df = load_metadata(cfg.paths.clean_metadata)
+
+cumulative   = get_cumulative_count(df)
+current      = get_current_month_count(df, cfg.report_date)
+delta        = get_delta_vs_previous_month(df, cfg.report_date)
+delta_sign   = "+" if delta >= 0 else ""
+delta_color  = cfg.colors.accent if delta >= 0 else cfg.colors.highlight
+```
+
+```{python}
+#| label: kpi-cards
+#| output: asis
+
+# KPI cards rendered as styled HTML divs.
+# TODO: Replace with great_tables value_box once layout supports dark theme.
+
+cards_html = f"""
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Total sequences (all time)</div>
+    <div class="kpi-value">{cumulative:,}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Sequences this month</div>
+    <div class="kpi-value">{current:,}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">vs. previous month</div>
+    <div class="kpi-value" style="color:{delta_color}">
+      {delta_sign}{delta:.1f}%
+    </div>
+  </div>
+</div>
+"""
+print(cards_html)
+```
+
+### Sequences by Virus Type
+
+```{python}
+#| label: virus-type-table
+
+import pandas as pd
+
+breakdown = (
+    df.groupby("virus_type")["sample_id"]
+    .count()
+    .reset_index()
+    .rename(columns={"sample_id": "sequences", "virus_type": "Virus type"})
+    .sort_values("sequences", ascending=False)
+)
+breakdown["% of total"] = (breakdown["sequences"] / cumulative * 100).round(1)
+
+# TODO: Switch to great_tables for styled dark-theme table
+from IPython.display import display
+display(breakdown.style.hide(axis="index").format({"% of total": "{:.1f}%"}))
+```
